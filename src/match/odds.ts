@@ -13,7 +13,7 @@ const BOWL_STRONG: Wheel = { W: 6.5, '0': 19, '1': 14, '2': 5.5, '3': 0.5, '4': 
 
 /** pace of scoring per format: shorter games are played harder */
 const FORMAT: Record<FormatId, { boundary: number; wicket: number }> = {
-  blitz: { boundary: 1.05, wicket: 0.95 },
+  blitz: { boundary: 1.05, wicket: 1.3 },
   classic: { boundary: 0.92, wicket: 0.82 },
   marathon: { boundary: 0.72, wicket: 0.62 },
 };
