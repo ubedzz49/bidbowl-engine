@@ -8,7 +8,7 @@ export const TEAM_EMBLEMS = [
 ] as const;
 
 export const DISCLAIMER =
-  'This is a fictional game. All names and characters are invented. It has no affiliation with, and no endorsement by, any player, team, league or board.';
+  'This is a work of fiction. The players and teams in it have no relation to any real player, team, league or board, and none of them has endorsed it.';
 
 /** cheapest base price in the roster: the money kept aside for each slot still to be filled */
 export const SLOT_RESERVE = 50;
