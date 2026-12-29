@@ -58,7 +58,7 @@ export interface Rules {
     toss: number;
     pick: number; // bowler / next batter
     ball: number; // choose intent + delivery
-    ballAnim: number; // time clients get to play the ball animation
+    ballAnim: number; // time clients get to play a dot ball; `ballTime` stretches it for longer ones
     overBreak: number;
     inningsBreak: number;
     matchResult: number;

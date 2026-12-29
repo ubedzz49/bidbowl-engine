@@ -1,7 +1,7 @@
 export * from './types.js';
 export { createGame, step, nextWakeAt } from './engine.js';
 export { viewFor } from './view.js';
-export { rulesFor } from './rules.js';
+export { ballTime, rulesFor } from './rules.js';
 export { poolFor, poolSize } from './auction/pool.js';
 export { PLAYERS, getPlayer, rating } from './players.js';
 export { TEAM_COLORS, TEAM_EMBLEMS, DISCLAIMER } from './constants.js';

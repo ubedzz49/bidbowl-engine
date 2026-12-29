@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  eligibleBatters, eligibleBowlers, getPlayer, impactOptions, matchupHint, suggestLineup, validateLineup, viewFor,
+  ballTime, eligibleBatters, eligibleBowlers, getPlayer, impactOptions, matchupHint, suggestLineup, validateLineup, viewFor,
   INTENTS, DELIVERIES, type GameState, type Rules,
 } from '../src/index.js';
 import { ballWeights } from '../src/match/odds.js';
@@ -82,7 +82,7 @@ describe('match', () => {
     const r = g.ok({ type: 'BOWL_CHOICE', matchId: id, seat: inn.bowlingSeat, delivery: 'yorker' });
     expect(r.events[0].type).toBe('BALL');
     expect(g.match.phase).toBe('ballAnim');
-    expect(g.match.deadline).toBe(g.now + 2600);
+    expect(g.match.deadline).toBe(g.now + ballTime(g.state.rules, g.match.innings[0].balls.at(-1)));
   });
 
   it('plays a whole match by hand with legal bowling and a result', () => {

@@ -1,5 +1,6 @@
 import { isCpuTeam, type Ctx } from '../context.js';
 import type { MatchPhase, MatchState } from '../types.js';
+import { ballTime } from '../rules.js';
 import type { PhaseTable } from './phases/types.js';
 
 export const isAuto = (c: Ctx, m: MatchState, seat: number): boolean => c.sim === m.id || isCpuTeam(c.s.teams[seat]);
@@ -10,7 +11,7 @@ export function arm(c: Ctx, m: MatchState, table: PhaseTable, fresh: boolean): v
   const h = table[m.phase];
   m.waitingOn = h.waitingOn(c, m);
   const live = c.s.rules.clock === 'live';
-  const ms = c.now + c.s.rules.ms[h.duration];
+  const ms = c.now + (m.phase === 'ballAnim' ? ballTime(c.s.rules, m.innings[m.current]?.balls.at(-1)) : c.s.rules.ms[h.duration]);
   let deadline: number | null;
   if (m.phase === 'ballAnim') deadline = ms;
   else if (m.phase === 'result' && m.closed) deadline = null;

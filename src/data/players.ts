@@ -38,7 +38,7 @@ export const ROWS: PlayerRow[] = [
   [31,'Venkatash Iyer','IN','AR','pace',69,47,'silver','flow','clutch',50],
   [32,'Rahul Tevatia','IN','AR','pace',67,50,'silver','steady','steady',50],
   [33,'Shehbaz Ahmmed','IN','AR','spin',60,59,'silver','steady','steady',50],
-  [34,'Jaspreet Bumrah','IN','BOWL','pace',24,98,'legend','steady','ice',500],
+  [34,'Jaspreet Bumraah','IN','BOWL','pace',24,98,'legend','steady','ice',500],
   [35,'Mohammed Shammi','IN','BOWL','pace',24,91,'elite','steady','flow',350],
   [36,'Yuzvendra Chahel','IN','BOWL','spin',24,89,'gold','steady','ice',175],
   [37,'Mohammed Siraaj','IN','BOWL','pace',24,70,'silver','steady','steady',50],

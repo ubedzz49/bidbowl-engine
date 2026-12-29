@@ -1,8 +1,8 @@
-import type { FormatId, Rules } from './types.js';
+import type { BallResult, FormatId, Rules } from './types.js';
 
 const MS: Rules['ms'] = {
   lotOpen: 7000, lotBid: 5000, lotResult: 1800, lineup: 40000, toss: 8000, pick: 8000,
-  ball: 5000, ballAnim: 2600, overBreak: 3000, inningsBreak: 8000, matchResult: 6000,
+  ball: 5000, ballAnim: 3000, overBreak: 3000, inningsBreak: 8000, matchResult: 6000,
 };
 
 const COMMON = { powerplayOvers: 2, tournament: 'knockout', clock: 'live', ms: MS } as const;
@@ -28,4 +28,11 @@ const PRESETS: Record<FormatId, Rules> = {
 export function rulesFor(format: FormatId, overrides: Partial<Rules> = {}): Rules {
   const base = PRESETS[format] ?? PRESETS.blitz;
   return { ...base, ...overrides, ms: { ...base.ms, ...overrides.ms } };
+}
+
+/** Time clients get to show a ball: a dot is quick, running three or a run out needs longer. */
+export function ballTime(rules: Rules, b: Pick<BallResult, 'runs' | 'wicket'> | undefined): number {
+  const runs = b?.runs ?? 0;
+  const k = b?.wicket === 'runout' ? 1.45 + 0.35 * Math.min(2, runs) : b?.wicket || runs >= 4 ? 1.35 : [1, 1.25, 1.75, 2.2][runs] ?? 1;
+  return Math.round(rules.ms.ballAnim * k);
 }
