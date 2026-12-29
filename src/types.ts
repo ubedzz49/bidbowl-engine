@@ -82,6 +82,8 @@ export interface GameSetup {
   /** true offline: matches start with START_MATCH. false online: every match in a round starts on its own. */
   manualMatches: boolean;
   now: number;
+  /** 0-1 source for the hidden auction order. Online this must not come from the seed, which players could work out. */
+  random?: () => number;
 }
 
 export interface SquadEntry { playerId: number; price: number; auto: boolean }

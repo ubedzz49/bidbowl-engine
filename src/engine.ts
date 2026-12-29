@@ -42,7 +42,7 @@ export function createGame(setup: GameSetup): GameState {
     cpuPlans: {},
   };
   const c = context(s, setup.now);
-  s.auction.queue = poolFor(s.rules, n, c.rng);
+  s.auction.queue = poolFor(s.rules, n, setup.random ?? c.rng);
   s.auction.remaining = s.auction.queue.length;
   openNextLot(c);
   return s;
